@@ -1,4 +1,4 @@
-name: Auto Update NSE & BSE Stocks
+name: Auto Update NSE, BSE & US Stocks
 
 on:
   schedule:
@@ -23,18 +23,18 @@ jobs:
       - name: Install requests
         run: pip install requests
 
-      - name: Update NSE and BSE stocks list
+      - name: Update India and US stocks lists
         run: python update_stocks.py
 
-      - name: Commit updated stocks.json
+      - name: Commit updated JSON files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add stocks.json
+          git add *.json
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Auto-update NSE & BSE stocks ($(date +'%Y-%m-%d'))"
+            git commit -m "Auto-update India & US stocks ($(date +'%Y-%m-%d'))"
             git push
           fi
           
